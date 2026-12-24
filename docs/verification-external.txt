@@ -1,0 +1,11 @@
++zsh:4> date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-24T15:36:25Z
++zsh:5> curl -i -sS --connect-timeout 5 --max-time 15 http://43.201.104.213/health
+HTTP/1.1 200 OK
+Server: nginx/1.30.8
+Date: Thu, 24 Dec 2026 15:36:26 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 3
+Connection: keep-alive
+
+OK

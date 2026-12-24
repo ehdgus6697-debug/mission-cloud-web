@@ -1,0 +1,86 @@
+Warning: Permanently added '43.201.104.213' (ED25519) to the list of known hosts.
+2026-12-24T15:26:26+00:00
++ date -Is
++ whoami
+ec2-user
++ hostname
+ip-10-0-1-53.ap-northeast-2.compute.internal
++ sudo cloud-init status --wait
+
+status: done
++ sudo systemctl is-active nginx
+active
++ sudo nginx -t
+nginx: [warn] could not build optimal types_hash, you should increase either types_hash_max_size: 1024 or types_hash_bucket_size: 64; ignoring types_hash_bucket_size
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
++ curl -i --max-time 10 http://localhost/
+HTTP/1.1 200 OK
+Server: nginx/1.30.8
+Date: Thu, 24 Dec 2026 15:26:27 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1012
+Last-Modified: Thu, 24 Dec 2026 15:23:43 GMT
+Connection: keep-alive
+ETag: "6b2d38ff-3f4"
+Accept-Ranges: bytes
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello Cloud</title>
+  <style>
+    body { margin: 0; padding: 24px; min-height: 90vh; display: grid; place-items: center; background: #f4f7fb; color: #172033; font-family: sans-serif; }
+    main { width: min(100%, 460px); padding: 32px; box-sizing: border-box; border-radius: 16px; background: white; border: 1px solid #dbe3ed; }
+    h1 { margin: 12px 0; font-size: 36px; }
+    p { line-height: 1.7; }
+    small { color: #276749; }
+    a { color: #2457c5; }
+  </style>
+</head>
+<body>
+  <main>
+    <small>NGINX WEB SERVER</small>
+    <h1>Hello Cloud</h1>
+    <p>ê°ë¨í í´ë¼ì°ë ì¹ ìë¹ì¤ìëë¤.<br>ì¹ ìë²ê° ì ìì ì¼ë¡ ìëµíê³  ììµëë¤.</p>
+    <a href="/health">ìë² ìí íì¸íê¸°</a>
+  </main>
+</body>
+</html>
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100   1012 100   1012   0      0  1.39M      0                              0100   1012 100   1012   0      0  1.25M      0                              0100   1012 100   1012   0      0  1.11M      0                              0
++ curl -i --max-time 10 http://localhost/health
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100      3 100      3   0      0   6550      0                              0100      3 100      3   0      0   5514   HTTP/1.1 200 OK
+Server: nginx/1.30.8
+Date: Thu, 24 Dec 2026 15:26:27 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 3
+Connection: keep-alive
+
+OK
+   0                              0100      3 100      3   0      0   4784      0                              0
++ curl -I --connect-timeout 5 --max-time 15 https://example.com
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0HTTP/2 200 
+date: Thu, 24 Dec 2026 15:26:27 GMT
+content-type: text/html; charset=utf-8
+server: cloudflare
+last-modified: Tue, 22 Dec 2026 17:31:19 GMT
+allow: GET, HEAD
+accept-ranges: bytes
+age: 13391
+cf-cache-status: HIT
+cf-ray: a6f09fde0e96de66-ICN
+alt-svc: h3=":443"; ma=86400
+
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0                              0
++ sudo tail -n 5 /var/log/nginx/access.log
+121.135.181.35 - - [24/Dec/2026:15:26:26 +0000] "GET /health HTTP/1.1" 200 3 "-" "curl/8.7.1"
+127.0.0.1 - - [24/Dec/2026:15:26:27 +0000] "GET / HTTP/1.1" 200 1012 "-" "curl/8.21.0"
+127.0.0.1 - - [24/Dec/2026:15:26:27 +0000] "GET /health HTTP/1.1" 200 3 "-" "curl/8.21.0"

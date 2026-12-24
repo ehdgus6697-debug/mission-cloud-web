@@ -1,0 +1,81 @@
++ date -Is
+2026-12-24T15:31:39+00:00
+ec2-user
++ whoami
++ hostname
+ip-10-0-1-53.ap-northeast-2.compute.internal
++ sudo cloud-init status --wait
+
+status: done
++ sudo systemctl is-active nginx
+active
++ sudo systemctl is-enabled nginx
+enabled
++ sudo nginx -t
+nginx: [warn] could not build optimal types_hash, you should increase either types_hash_max_size: 1024 or types_hash_bucket_size: 64; ignoring types_hash_bucket_size
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
++ curl -i -sS --max-time 10 http://localhost/
+HTTP/1.1 200 OK
+Server: nginx/1.30.8
+Date: Thu, 24 Dec 2026 15:31:40 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 895
+Last-Modified: Thu, 24 Dec 2026 15:29:12 GMT
+Connection: keep-alive
+ETag: "6b2d3a48-37f"
+Accept-Ranges: bytes
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello Cloud</title>
+  <style>
+    body { margin: 0; padding: 24px; min-height: 90vh; display: grid; place-items: center; background: #f4f7fb; color: #172033; font-family: sans-serif; }
+    main { width: min(100%, 460px); padding: 32px; box-sizing: border-box; border-radius: 16px; background: white; border: 1px solid #dbe3ed; }
+    h1 { margin: 12px 0; font-size: 36px; }
+    p { line-height: 1.7; }
+    small { color: #276749; }
+    a { color: #2457c5; }
+  </style>
+</head>
+<body>
+  <main>
+    <small>NGINX WEB SERVER</small>
+    <h1>Hello Cloud</h1>
+    <p>간단한 클라우드 웹 서비스입니다.<br>웹 서버가 정상적으로 응답하고 있습니다.</p>
+    <a href="/health">서버 상태 확인하기</a>
+  </main>
+</body>
+</html>
++ curl -i -sS --max-time 10 http://localhost/health
+HTTP/1.1 200 OK
+Server: nginx/1.30.8
+Date: Thu, 24 Dec 2026 15:31:40 GMT
+Content-Type: text/plain; charset=utf-8
+Content-Length: 3
+Connection: keep-alive
+
+OK
++ curl -I -sS --connect-timeout 5 --max-time 15 https://example.com
+HTTP/2 200 
+date: Thu, 24 Dec 2026 15:31:40 GMT
+content-type: text/html; charset=utf-8
+server: cloudflare
+last-modified: Tue, 22 Dec 2026 17:31:19 GMT
+allow: GET, HEAD
+accept-ranges: bytes
+age: 13704
+cf-cache-status: HIT
+cf-ray: a6f0a780dc253067-ICN
+alt-svc: h3=":443"; ma=86400
+
++ sudo tail -n 6 /var/log/nginx/access.log
+127.0.0.1 - - [24/Dec/2026:15:26:27 +0000] "GET /health HTTP/1.1" 200 3 "-" "curl/8.21.0"
+121.135.181.35 - - [24/Dec/2026:15:29:10 +0000] "GET / HTTP/1.1" 200 1012 "-" "Python-urllib/3.15"
+121.135.181.35 - - [24/Dec/2026:15:29:12 +0000] "GET / HTTP/1.1" 200 895 "-" "Python-urllib/3.15"
+121.135.181.35 - - [24/Dec/2026:15:29:12 +0000] "GET /health HTTP/1.1" 200 3 "-" "Python-urllib/3.15"
+127.0.0.1 - - [24/Dec/2026:15:31:40 +0000] "GET / HTTP/1.1" 200 895 "-" "curl/8.21.0"
+127.0.0.1 - - [24/Dec/2026:15:31:40 +0000] "GET /health HTTP/1.1" 200 3 "-" "curl/8.21.0"

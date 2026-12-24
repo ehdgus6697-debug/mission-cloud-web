@@ -1,0 +1,8 @@
+*.pem
+*.key
+.env
+.env.*
+.aws/
+*.zip
+.DS_Store
+Personal-OS-update.md

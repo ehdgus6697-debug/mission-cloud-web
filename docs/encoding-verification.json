@@ -1,0 +1,14 @@
+{
+  "verified_at_utc": "2026-12-24T15:29:12.393953+00:00",
+  "instance_id": "i-0c5a3fe07c741e80a",
+  "url": "http://43.201.104.213/",
+  "before_bytes": 1012,
+  "source_html_bytes": 895,
+  "before_double_encoding_matches_source": true,
+  "ssh_deploy_exit": 0,
+  "after_bytes": 895,
+  "after_matches_utf8_source": true,
+  "page_status": 200,
+  "health_status": 200,
+  "health_body": "OK\n"
+}
